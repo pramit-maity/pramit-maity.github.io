@@ -106,6 +106,9 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
               email: email.trim(),
               message: message.trim(),
               _subject: `Portfolio message from ${name.trim()}`,
+              // Formspree's honeypot: people never see this field, so a filled
+              // value marks the message as a bot and Formspree drops it.
+              _gotcha: website.trim(),
             }),
           },
         );
