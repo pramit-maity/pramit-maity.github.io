@@ -371,7 +371,7 @@ export function Navbar({ data }: { data: PortfolioData }) {
 
               {drawerSocials.length > 0 ? (
                 <div className="mobile-sheet__socials">
-                  <p className="mobile-sheet__eyebrow">Verified links from GitHub</p>
+                  <p className="mobile-sheet__eyebrow">Verified links</p>
                   <div className="mobile-sheet__social-grid">
                     {drawerSocials.map((link) => (
                       <a

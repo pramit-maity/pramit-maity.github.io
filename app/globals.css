@@ -469,18 +469,11 @@ img, canvas, svg { max-width: 100%; }
 }
 @keyframes shimmer { 100% { transform: translateX(100%); } }
 
-/* Theme iris view transition */
-::view-transition-old(root), ::view-transition-new(root) {
-  animation: none; mix-blend-mode: normal;
-}
-.theme-transition::view-transition-old(root) { z-index: 1; }
-.theme-transition::view-transition-new(root) {
-  z-index: 2;
-  animation: theme-iris 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes theme-iris {
-  from { clip-path: circle(0px at var(--vt-x, 50vw) var(--vt-y, 50vh)); }
-  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50vw) var(--vt-y, 50vh)); }
+/* Theme switch: no CSS transitions while the colors swap. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* ==========================================================================

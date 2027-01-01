@@ -24,7 +24,6 @@ export interface PublicContactConfig {
 
 interface ContactSectionProps {
   socials: SocialLink[];
-  username: string;
   contactConfig: PublicContactConfig;
   isDev: boolean;
 }
@@ -33,7 +32,7 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactSection({ socials, username, contactConfig, isDev }: ContactSectionProps) {
+export function ContactSection({ socials, contactConfig, isDev }: ContactSectionProps) {
   const socialLinks = useMemo(() => socials.filter((link) => link.kind !== 'support'), [socials]);
   const supportLinks = useMemo(() => socials.filter((link) => link.kind === 'support'), [socials]);
   const contactEmail =
@@ -49,12 +48,6 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
   const [sentName, setSentName] = useState('');
 
   const submitting = status === 'submitting';
-  const providerLabel =
-    contactConfig.provider === 'resend'
-      ? 'Resend'
-      : contactConfig.provider === 'formspree'
-        ? 'Formspree'
-        : null;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -175,8 +168,7 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
               <DecodeText text="Send a message" trigger="view" duration={680} />
             </h2>
             <p className="contact-info__lead">
-              Use the form for a direct message, or reach out through a link verified in the live
-              GitHub profile and README.
+              Use the form for a direct message, or reach out through a verified link.
             </p>
 
             {socialLinks.length > 0 ? (
@@ -190,13 +182,13 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
               </div>
             ) : (
               <p className="honest-empty glass-soft">
-                No verified contact links were found in the GitHub profile or README yet.
+                No verified contact links were found yet.
               </p>
             )}
 
             {supportLinks.length > 0 ? (
               <div className="contact-info__group">
-                <p className="eyebrow">Support my work · from README</p>
+                <p className="eyebrow">Support my work</p>
                 <div className="verified-links verified-links--support">
                   {supportLinks.map((link) => (
                     <VerifiedLinkRow key={`${link.id}-${link.url}`} link={link} />
@@ -214,10 +206,6 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
                 </span>
               </p>
             ) : null}
-
-            <p className="contact-info__source">
-              Links come from the live GitHub profile and the README of @{username}.
-            </p>
           </ScrollReveal>
 
           <ScrollReveal
@@ -266,12 +254,6 @@ export function ContactSection({ socials, username, contactConfig, isDev }: Cont
                 >
                   <div className="contact-form__head">
                     <p className="eyebrow">Direct message</p>
-                    {contactConfig.configured && providerLabel ? (
-                      <p className="config-ready">
-                        <span className="status-dot status-dot--mint" aria-hidden="true" />
-                        Connected via {providerLabel}
-                      </p>
-                    ) : null}
                   </div>
 
                   {!contactConfig.configured ? (

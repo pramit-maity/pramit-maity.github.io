@@ -2,6 +2,7 @@ import {
   GITHUB_CACHE_TAG,
   GITHUB_REVALIDATE_SECONDS,
   GITHUB_USERNAME,
+  HIDDEN_REPOSITORIES,
 } from './config';
 import { mergeSocialLinks, emptyReadme, extractRepoImages, parseReadme } from './readme';
 import type {
@@ -262,7 +263,13 @@ async function buildPortfolioData(fresh: boolean): Promise<PortfolioData> {
   ]);
 
   const profile = profileResult.data ? selectProfile(profileResult.data) : null;
-  const rawRepos = Array.isArray(reposResult.data) ? reposResult.data.map(selectRepo) : [];
+  const hiddenNames = new Set(HIDDEN_REPOSITORIES.map((name) => name.toLowerCase()));
+  const allRepos = Array.isArray(reposResult.data) ? reposResult.data.map(selectRepo) : [];
+  const hiddenCount = allRepos.filter((repo) => hiddenNames.has(repo.name.toLowerCase())).length;
+  const rawRepos = allRepos.filter((repo) => !hiddenNames.has(repo.name.toLowerCase()));
+  if (profile) {
+    profile.public_repos = Math.max(0, profile.public_repos - hiddenCount);
+  }
   const reposWithImages = await Promise.all(
     rawRepos.map(async (repo) =>
       repo.fork ? repo : { ...repo, images: await fetchRepoImages(repo, fresh) },

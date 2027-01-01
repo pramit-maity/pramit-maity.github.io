@@ -71,10 +71,6 @@ export function Hero({ data, stats, onRefresh, refreshing }: HeroProps) {
         <div className="hero__card glass panel-lg">
           <div className="hero__copy">
             <div className="hero__eyebrow-row">
-              <span className="eyebrow glass-chip">
-                <span className="status-dot" aria-hidden="true" />
-                Live from GitHub
-              </span>
               <span className="mono-tag">@{profile.login}</span>
             </div>
 

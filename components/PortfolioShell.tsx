@@ -93,12 +93,11 @@ export function PortfolioShell({ initialData, contactConfig, isDev }: PortfolioS
       <Navbar data={data} />
       <main id="main" className="site-main">
         <Hero data={data} stats={stats} onRefresh={onRefresh} refreshing={refreshing} />
-        {data.profile ? <StatsStrip stats={stats} fetchedAt={data.fetchedAt} /> : null}
+        {data.profile ? <StatsStrip stats={stats} /> : null}
         <AboutSection data={data} />
         <RepoGrid
           repos={data.repos}
           username={data.username}
-          fetchedAt={data.fetchedAt}
           refreshing={refreshing}
           onRefresh={onRefresh}
           error={data.error}
@@ -107,7 +106,6 @@ export function PortfolioShell({ initialData, contactConfig, isDev }: PortfolioS
         <SpiralSection repos={data.repos} />
         <ContactSection
           socials={data.socials}
-          username={data.username}
           contactConfig={contactConfig}
           isDev={isDev}
         />

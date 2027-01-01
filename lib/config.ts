@@ -1,5 +1,12 @@
 export const GITHUB_USERNAME = (process.env.GITHUB_USERNAME || 'pramit-maity').trim();
 
+/** Repositories kept off the site and out of the public repository count. */
+export const HIDDEN_REPOSITORIES = [
+  'pramit-maity',
+  'pramit-maity.github.io',
+  'spin-the-wheel-to-win-prize-using-stellar',
+];
+
 function clampRevalidate(raw: string | undefined): number {
   const parsed = Number.parseInt(raw || '', 10);
   if (!Number.isFinite(parsed)) return 21600;

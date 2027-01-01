@@ -15,7 +15,7 @@ export type Theme = 'light' | 'dark';
 
 interface ThemeContextValue {
   theme: Theme;
-  toggleTheme: (origin?: { x: number; y: number }) => void;
+  toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -54,53 +54,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyThemeToDocument(initial);
   }, []);
 
-  const toggleTheme = useCallback(
-    (origin?: { x: number; y: number }) => {
-      const next: Theme = theme === 'dark' ? 'light' : 'dark';
-      const commit = () => {
-        flushSync(() => {
-          setTheme(next);
-          applyThemeToDocument(next);
-        });
-        try {
-          window.localStorage.setItem(STORAGE_KEY, next);
-        } catch {
-          // Ignore storage failures; the in-memory theme still switches.
-        }
-      };
+  const toggleTheme = useCallback(() => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
 
-      const doc = document;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (typeof doc.startViewTransition !== 'function' || reduced) {
-        commit();
-        return;
-      }
-
-      const x = origin?.x ?? window.innerWidth - 48;
-      const y = origin?.y ?? 40;
-      const radius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-      const root = document.documentElement;
-      root.style.setProperty('--vt-x', `${x}px`);
-      root.style.setProperty('--vt-y', `${y}px`);
-      root.style.setProperty('--vt-r', `${radius}px`);
-      root.classList.add('theme-transition');
-
-      const transition = doc.startViewTransition(() => {
-        commit();
-      });
-
-      transition.finished
-        .catch(() => undefined)
-        .finally(() => {
-          root.classList.remove('theme-transition');
-        });
-    },
-    [theme],
-  );
+    // Skip every CSS transition while the colors swap so the switch is instant.
+    root.classList.add('theme-switching');
+    flushSync(() => {
+      setTheme(next);
+      applyThemeToDocument(next);
+    });
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage failures; the in-memory theme still switches.
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => root.classList.remove('theme-switching'));
+    });
+  }, [theme]);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 

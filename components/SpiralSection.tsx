@@ -71,7 +71,7 @@ export function SpiralSection({ repos }: { repos: GitHubRepo[] }) {
               Repositories in orbit
             </h2>
             <p>
-              No public repository includes its own picture in its README yet, so the helix is
+              No public repository includes its own picture yet, so the helix is
               empty. Repositories without a relevant picture are skipped, never filled in by hand.
             </p>
           </div>

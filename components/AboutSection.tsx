@@ -33,9 +33,6 @@ export function AboutSection({ data }: { data: PortfolioData }) {
               <DecodeText text="About me" trigger="view" duration={680} />
             </h2>
           </div>
-          <p className="section-note">
-            Fetched live from the GitHub profile and profile README. Nothing is added by hand.
-          </p>
         </ScrollReveal>
 
         <div className="about__grid">
@@ -70,14 +67,14 @@ export function AboutSection({ data }: { data: PortfolioData }) {
 
             {!hasMainContent ? (
               <p className="honest-empty glass-soft">
-                No profile bio or README About section was found on GitHub.
+                No profile bio or About section was found.
               </p>
             ) : null}
 
             {readme.skills.length > 0 ? (
               <div className="about__skills glass-soft">
                 <div className="about__skills-head">
-                  <p className="eyebrow">Tech stack from README</p>
+                  <p className="eyebrow">Tech stack</p>
                   <span className="mono-tag">{readme.skills.length} groups</span>
                 </div>
                 <div className="skill-groups">

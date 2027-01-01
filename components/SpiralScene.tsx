@@ -516,6 +516,8 @@ interface SpiralSceneProps {
 
 export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProps) {
   const { theme } = useTheme();
+  const themeRef = useRef(theme);
+  const redrawAllRef = useRef<(() => void) | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const stickyRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -550,7 +552,8 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
     let rafId = 0;
     let inView = true;
     let lastActive = -1;
-    const dark = theme === 'dark';
+    const activeTheme = themeRef.current;
+    const dark = activeTheme === 'dark';
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 110);
@@ -581,7 +584,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
         repos[card.index],
         card.index,
         n,
-        theme,
+        themeRef.current,
         card.image,
         card.imageFailed,
       );
@@ -616,7 +619,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
         image: null,
         imageFailed: false,
       };
-      drawCardFace(canvas, repo, index, n, theme, null, false);
+      drawCardFace(canvas, repo, index, n, themeRef.current, null, false);
 
       const firstPicture = repo.images[0];
       if (firstPicture) {
@@ -639,7 +642,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
         pendingImages.push(img);
       } else {
         card.imageFailed = true;
-        drawCardFace(canvas, repo, index, n, theme, null, true);
+        drawCardFace(canvas, repo, index, n, themeRef.current, null, true);
       }
 
       return card;
@@ -918,6 +921,13 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
 
+    // Redraw card textures when the theme changes without rebuilding the scene.
+    redrawAllRef.current = () => {
+      for (const card of cards) {
+        redrawCard(card);
+      }
+    };
+
     // Redraw card textures once the display fonts have arrived.
     document.fonts?.ready
       .then(() => {
@@ -932,6 +942,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
 
     return () => {
       disposed = true;
+      redrawAllRef.current = null;
       stopLoop();
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
       for (const img of pendingImages) {
@@ -955,7 +966,13 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
       }
       renderer.getContext().getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [n, repos, theme]);
+  }, [n, repos]);
+
+  useEffect(() => {
+    if (themeRef.current === theme) return;
+    themeRef.current = theme;
+    redrawAllRef.current?.();
+  }, [theme]);
 
   if (failed) {
     return (
@@ -994,7 +1011,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
               <MoveVertical size={14} aria-hidden="true" />
               <span>
                 Scroll to spin the helix and centre each repository · {repos.length} of{' '}
-                {totalRepos} public repos have README pictures
+                {totalRepos} public repos have pictures
                 {skippedCount > 0 ? ` · ${skippedCount} without pictures skipped` : ''}
               </span>
             </p>

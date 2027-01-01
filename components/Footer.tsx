@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import type { PortfolioData } from '@/lib/types';
-import { formatDateTimeUtc, initialsFromName } from '@/lib/format';
+import { initialsFromName } from '@/lib/format';
 import { usePrefersReducedMotion } from '@/hooks/useMedia';
 import { BrandIcon } from '@/components/ui/BrandIcon';
 
@@ -78,9 +78,7 @@ export function Footer({ data }: { data: PortfolioData }) {
           </div>
 
           <div className="footer-panel__bottom">
-            <p>
-              © {year} {displayName}. Data synced from GitHub · {formatDateTimeUtc(data.fetchedAt)}
-            </p>
+            <p>© {year} {displayName}</p>
             <p className="footer-tech">Built with Next.js · Motion · GSAP · Three.js</p>
             <a href="#top" className="footer-top glass-chip">
               Back to top

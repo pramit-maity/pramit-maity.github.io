@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { GitHubRepo, RepoSort } from '@/lib/types';
-import { formatDateTimeUtc } from '@/lib/format';
 import { languageColor } from '@/lib/language-colors';
 import { usePrefersReducedMotion } from '@/hooks/useMedia';
 import { DecodeText } from '@/components/ui/DecodeText';
@@ -26,7 +25,6 @@ import { RepoCard } from '@/components/RepoCard';
 interface RepoGridProps {
   repos: GitHubRepo[];
   username: string;
-  fetchedAt: string;
   refreshing: boolean;
   onRefresh: () => void;
   error?: string;
@@ -69,7 +67,7 @@ function sortRepoList(list: GitHubRepo[], sort: RepoSort): GitHubRepo[] {
   return copy;
 }
 
-export function RepoGrid({ repos, username, fetchedAt, refreshing, onRefresh, error }: RepoGridProps) {
+export function RepoGrid({ repos, username, refreshing, onRefresh, error }: RepoGridProps) {
   const reduced = usePrefersReducedMotion();
   const storageKey = `portfolio:hidden-repos:${username}`;
 
@@ -240,16 +238,6 @@ export function RepoGrid({ repos, username, fetchedAt, refreshing, onRefresh, er
             </h2>
           </div>
           <div className="work__heading-side">
-            <p className="section-note">
-              Every public repository from @{username}, synced from the GitHub API. Last synced{' '}
-              {formatDateTimeUtc(fetchedAt)}.
-            </p>
-            {process.env.NEXT_PUBLIC_STATIC_EXPORT === '1' ? (
-              <p className="work__rebuild-note">
-                This site is a fixed build. A new repository shows after the next automatic
-                rebuild, within 6 hours.
-              </p>
-            ) : null}
             <Magnetic
               variant="glass"
               onClick={onRefresh}

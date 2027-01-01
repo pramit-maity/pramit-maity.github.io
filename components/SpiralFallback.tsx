@@ -29,7 +29,7 @@ export function SpiralStatic({ repos, totalRepos, note }: SpiralStaticProps) {
           <p className="section-note">
             {note ? `${note} ` : ''}
             Showing {repos.length} of {totalRepos} public repositories that include their own
-            pictures in their README. Repositories without a relevant picture are skipped.
+            pictures. Repositories without a relevant picture are skipped.
           </p>
         </ScrollReveal>
 
