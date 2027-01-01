@@ -10,12 +10,10 @@ import { RepoCover } from '@/components/RepoCover';
 
 interface SpiralStaticProps {
   repos: GitHubRepo[];
-  totalRepos: number;
-  note?: string;
 }
 
 /** Static, accessible fallback for reduced motion or unavailable WebGL. */
-export function SpiralStatic({ repos, totalRepos, note }: SpiralStaticProps) {
+export function SpiralStatic({ repos }: SpiralStaticProps) {
   return (
     <section id="helix" className="section spiral-fallback" aria-labelledby="helix-title">
       <div className="container">
@@ -26,11 +24,6 @@ export function SpiralStatic({ repos, totalRepos, note }: SpiralStaticProps) {
               <DecodeText text="Repositories in orbit" trigger="view" duration={680} />
             </h2>
           </div>
-          <p className="section-note">
-            {note ? `${note} ` : ''}
-            Showing {repos.length} of {totalRepos} public repositories that include their own
-            pictures. Repositories without a relevant picture are skipped.
-          </p>
         </ScrollReveal>
 
         <div className="spiral-fallback__grid">

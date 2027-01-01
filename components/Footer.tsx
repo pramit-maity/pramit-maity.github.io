@@ -79,7 +79,6 @@ export function Footer({ data }: { data: PortfolioData }) {
 
           <div className="footer-panel__bottom">
             <p>© {year} {displayName}</p>
-            <p className="footer-tech">Built with Next.js · Motion · GSAP · Three.js</p>
             <a href="#top" className="footer-top glass-chip">
               Back to top
               <ArrowUp size={14} aria-hidden="true" />

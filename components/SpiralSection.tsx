@@ -56,10 +56,6 @@ export function SpiralSection({ repos }: { repos: GitHubRepo[] }) {
         .slice(0, MAX_SPIRAL_ITEMS),
     [repos],
   );
-  const skippedCount = useMemo(
-    () => repos.filter((repo) => repo.images.length === 0).length,
-    [repos],
-  );
 
   if (featured.length === 0) {
     return (
@@ -82,19 +78,11 @@ export function SpiralSection({ repos }: { repos: GitHubRepo[] }) {
 
   if (reduced) {
     return (
-      <SpiralStatic
-        repos={featured}
-        totalRepos={repos.length}
-        note="Static list shown because reduced motion is enabled."
-      />
+      <SpiralStatic repos={featured} />
     );
   }
 
   return (
-    <SpiralScene
-      repos={featured}
-      totalRepos={repos.length}
-      skippedCount={skippedCount}
-    />
+    <SpiralScene repos={featured} />
   );
 }

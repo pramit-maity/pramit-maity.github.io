@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, MoveVertical } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { GitHubRepo } from '@/lib/types';
 import { formatDate, formatNumber } from '@/lib/format';
 import { languageColor } from '@/lib/language-colors';
@@ -510,11 +510,9 @@ function disposeSceneResources(scene: THREE.Scene) {
 
 interface SpiralSceneProps {
   repos: GitHubRepo[];
-  totalRepos: number;
-  skippedCount: number;
 }
 
-export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProps) {
+export function SpiralScene({ repos }: SpiralSceneProps) {
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   const redrawAllRef = useRef<(() => void) | null>(null);
@@ -976,11 +974,7 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
 
   if (failed) {
     return (
-      <SpiralStatic
-        repos={repos}
-        totalRepos={totalRepos}
-        note="The interactive WebGL helix is unavailable here, so this static list is shown."
-      />
+      <SpiralStatic repos={repos} />
     );
   }
 
@@ -1007,14 +1001,6 @@ export function SpiralScene({ repos, totalRepos, skippedCount }: SpiralSceneProp
                 Repositories in orbit
               </h2>
             </div>
-            <p className="spiral-hud__note glass-chip">
-              <MoveVertical size={14} aria-hidden="true" />
-              <span>
-                Scroll to spin the helix and centre each repository · {repos.length} of{' '}
-                {totalRepos} public repos have pictures
-                {skippedCount > 0 ? ` · ${skippedCount} without pictures skipped` : ''}
-              </span>
-            </p>
           </div>
 
           <div className="spiral-hud__footer container">

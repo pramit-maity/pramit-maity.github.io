@@ -1387,7 +1387,6 @@ img, canvas, svg { max-width: 100%; }
   color: var(--text-faint); font-size: 0.74rem; line-height: 1.5;
 }
 .footer-panel__bottom p { margin: 0; }
-.footer-tech { font-family: var(--font-code); font-size: 0.67rem; }
 .footer-top { min-height: 40px; gap: 0.35rem; padding: 0.48rem 0.8rem; font-size: 0.74rem; font-weight: 700; color: var(--text-soft); transition: color 0.2s ease, border-color 0.2s ease; }
 .footer-top:hover { color: var(--accent-text); border-color: var(--accent-border); }
 

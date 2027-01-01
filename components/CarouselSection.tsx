@@ -232,10 +232,6 @@ export function CarouselSection({ repos }: CarouselSectionProps) {
               <DecodeText text="Depth carousel" trigger="view" duration={680} />
             </h2>
           </div>
-          <p className="section-note">
-            A curved-glass ring with real perspective depth. Drag it, swipe it, or use the arrow
-            keys. Showing the latest {n} of {repos.length} public repositories.
-          </p>
         </ScrollReveal>
 
         <ScrollReveal variant="scale" delay={0.04} className="carousel-panel glass panel-lg">
