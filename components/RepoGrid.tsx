@@ -238,6 +238,12 @@ export function RepoGrid({ repos, username, refreshing, onRefresh, error }: Repo
             </h2>
           </div>
           <div className="work__heading-side">
+            {process.env.NEXT_PUBLIC_STATIC_EXPORT === '1' ? (
+              <p className="work__rebuild-note">
+                This site is a fixed build. A new repository shows after the next automatic
+                rebuild, within 6 hours.
+              </p>
+            ) : null}
             <Magnetic
               variant="glass"
               onClick={onRefresh}
